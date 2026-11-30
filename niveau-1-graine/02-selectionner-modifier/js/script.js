@@ -13,8 +13,8 @@ titreFiche.textContent = "La tomate cerise";
 // ===== ÉTAPE 2 : SÉLECTIONNER PLUSIEURS ÉLÉMENTS =====
 // TODO 2 : sélectionnez tous les <li> de la liste des caractéristiques avec
 // querySelectorAll, affichez leur nombre, puis parcourez-les avec forEach.
-
-
+const caracteristiques = document.querySelectorAll(".caracteristiques li");
+console.log(caracteristiques.length = `Il y a ${caracteristiques.length} caracteristiques`);
 // ===== ÉTAPE 3 : LES CLASSES =====
 // TODO 3 : avec classList, mettez le premier <li> en avant, affichez le
 // conseil caché (#conseil), puis testez toggle et contains.
