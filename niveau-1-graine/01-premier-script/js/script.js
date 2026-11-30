@@ -22,21 +22,26 @@ console.log(typeof nomFerme);
 console.log(typeof nombreApprenants);
 console.log(typeof recolteTerminee);
 let compteur= 0;
-compteur = compteur + 1;
-
-
+compteur= compteur + 1;
 
 // ===== ÉTAPE 3 : UN MESSAGE D'ACCUEIL =====
 // TODO 3 : fabriquez une phrase avec un gabarit (accents graves) qui
 // utilise nomFerme et nombreApprenants, puis écrivez-la dans la page :
 //   document.querySelector("#message-accueil").textContent = ...
-let messageAcceuil = (`bienvenu à la ${ferme-école} : ${24} apprenants sont inscrits cette saison.`)
-document.querySelector("#message-acceuil").textContent= messageAcceuil;
+let messageAccueil = `Bienvenue à la ${nomFerme} : ${nombreApprenants} apprenants sont inscrits cette saison.`;
+document.querySelector("#message-accueil").textContent = messageAccueil;
+
+
 // ===== ÉTAPE 4 : LA DATE DU JOUR =====
 // TODO 4 : créez la date du jour avec new Date(), mettez-la en forme avec
 // toLocaleDateString("fr-FR", { ... }) et écrivez-la dans #date-du-jour.
-const aujourdhui = new Date(2026-11-27);
-aujourdhui.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month:"long", year: "numeric"})
+const aujourdhui = new Date();
+document.querySelector("#date-du-jour").textContent = aujourdhui.toLocaleDateString("fr-FR", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 // ===== ÉTAPE 5 : COMPTER LES JOURS AVANT LA RÉCOLTE =====
 // La date de la récolte vous est fournie (le 15 décembre 2026, à minuit).
@@ -45,9 +50,15 @@ const dateRecolte = new Date("2026-12-15T00:00:00");
 // TODO 5 : écrivez la fonction joursAvant(dateCible) qui renvoie le nombre
 // de jours (entier) entre maintenant et dateCible, puis affichez le résultat
 // dans #jours-restants.
-let joursAvant(dateCible);
-const maintenant = new Date(2026-12-15);
+function joursAvant(dateCible){
+const maintenant = new Date();
 const difference = dateCible - maintenant;
+const MILLISECONDES_PAR_JOUR = 24 * 60 * 60 * 1000
+return Math.ceil(difference / MILLISECONDES_PAR_JOUR)
+}
+const joursRestants = joursAvant(dateRecolte);
+console.log("Jours restants :", joursRestants);
+document.querySelector("#jours-restants").textContent= joursRestants;
 
 // ===== ÉTAPE 6 : DES MESSAGES SELON LA SITUATION =====
 // TODO 6 : avec if / else if / else, écrivez dans #message-recolte un
