@@ -9,8 +9,6 @@
 // TODO 1 : affichez un message avec console.log(), puis un avertissement
 // avec console.warn() et une erreur avec console.error().
 console.log("bonjour depuis le script de la ferme-école !");
-console.warn("jolie dani");
-console.error("super");
 // ===== ÉTAPE 2 : DES VARIABLES =====
 // TODO 2 : déclarez nomFerme (texte), nombreApprenants (nombre) et
 // recolteTerminee (booléen) avec const. Affichez leur type avec typeof.
