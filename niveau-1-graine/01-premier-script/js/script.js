@@ -63,12 +63,24 @@ document.querySelector("#jours-restants").textContent= joursRestants;
 // ===== ÉTAPE 6 : DES MESSAGES SELON LA SITUATION =====
 // TODO 6 : avec if / else if / else, écrivez dans #message-recolte un
 // message adapté, et mettez « jour » ou « jours » dans #unite-jours.
+let messageRecolte =  "il reste du temps: continuez l'arrosage et le désherbage."
+if (joursRestants>7){document.querySelector("#message-recolte").textContent="il reste du temps: continuez l'arrosage et le désherbage"
+}
+else if(joursRestants>= 1 && joursRestants<=7){ document.querySelector("#message-recolte").textContent="C'est bientôt ! Préparez les caisses et les couteaux."
+}
+else if(joursRestants===0){ document.querySelector("#message-recolte").textContent="C'est aujourd'hui : à la récolte !"
+}
+else {document.querySelector("#message-recolte").textContent="c'est aujourd'hui : à la récolte !"
+document.querySelector("#jours-restants").textContent="0";
+}
 
+const uniteJours = joursRestants>1 ? "jours" : "jour";
+document.querySelector("#unite-jours").textContent= uniteJours;
 
 // ===== ÉTAPES 7 ET 8 : ERREURS ET POINTS D'ARRÊT =====
 // TODO 7 : provoquez volontairement deux erreurs, lisez-les dans la
 // console, puis corrigez-les (voir le README).
-// TODO 8 : aucun code ici — posez un point d'arrêt dans l'onglet « Sources »
+// TODO 8 : aucun code ici  posez un point d'arrêt dans l'onglet « Sources »
 // (voir le README).
 
 // ===== ÉTAPE 9 : RELECTURE =====
